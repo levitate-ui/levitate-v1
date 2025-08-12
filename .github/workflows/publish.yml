@@ -1,0 +1,42 @@
+
+name: Publish packages
+on:
+  push:
+    tags:
+      - 'v*'
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: 'https://registry.npmjs.org'
+      - name: Configure npm for provenance
+        run: npm config set provenance true
+      - name: Publish @levitate-ui/core
+        working-directory: packages/core
+        run: npm publish --access public
+        env:
+          NODE_AUTH_TOKEN: ${ secrets.NPM_TOKEN }
+      - name: Publish @levitate-ui/dom
+        working-directory: packages/dom
+        run: npm publish --access public
+        env:
+          NODE_AUTH_TOKEN: ${ secrets.NPM_TOKEN }
+      - name: Publish @levitate-ui/jsx
+        working-directory: packages/jsx
+        run: npm publish --access public
+        env:
+          NODE_AUTH_TOKEN: ${ secrets.NPM_TOKEN }
+      - name: Publish @levitate-ui/router
+        working-directory: packages/router
+        run: npm publish --access public
+        env:
+          NODE_AUTH_TOKEN: ${ secrets.NPM_TOKEN }
+      - name: Publish @levitate-ui/resource
+        working-directory: packages/resource
+        run: npm publish --access public
+        env:
+          NODE_AUTH_TOKEN: ${ secrets.NPM_TOKEN }
